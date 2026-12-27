@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A fictional customer support sandbox with TensorPass AI Connect, read-only tools and human escalation."><title>SupportDesk AI | Support sandbox</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="mark">S</span><span>SupportDesk <b>AI</b></span></a><span class="demo">Sandbox · synthetic data only</span><a class="upstream" href="https://github.com/tensorpass/aiconnect">AI Connect ↗</a></header>
+<main>
+<section class="intro"><div><p class="eyebrow">CUSTOMER SUPPORT WORKSPACE</p><h1>Find the facts.<br>Give the right answer.</h1><p>Explore how AI can support a real service workflow without a site-owned model API key. Every order and policy here is fictional.</p></div><div class="metrics"><div><strong>04</strong><span>Demo orders</span></div><div><strong>05</strong><span>Policy articles</span></div><div><strong>03</strong><span>AI tools</span></div></div></section>
+<div class="workspace">
+<section class="catalog"><div class="section-title"><h2>Support data</h2><span class="tag">Read only</span></div>
+<nav aria-label="Support data"><button id="orders-tab" aria-pressed="true">Orders</button><button id="policies-tab" aria-pressed="false">Knowledge base</button></nav>
+<label class="sr-only" for="search">Filter records</label><input id="search" placeholder="Search order, item or status…" autocomplete="off"><div id="records" aria-live="polite"></div>
+<div class="scenario"><h3>Try a scenario</h3><p>Copy a prompt into the AI assistant to see it retrieve the relevant facts.</p><div id="scenarios"></div><p id="copy-status" role="status"></p></div></section>
+<section class="assistant"><div class="section-title"><h2>AI assistant</h2><span id="sdk-status" class="tag" role="status">Loading SDK</span></div><p class="muted">Connect your own supported AI account to ask a question. The assistant can look up demo orders, search policies and prepare a handoff draft.</p>
+<aiconnect-chat variant="inline" credit free-answers="false" system="You are a customer support assistant for a fictional online store. Use the provided tools: always look up an order by exact ID before stating facts about it, and search the knowledge base before answering policy questions. Cite the returned order reference or KB article IDs in plain text. If information is missing, ask a concise clarifying question. Never invent policies, tracking details, approvals, or completed actions. Escalation is draft-only; never claim a ticket was sent, a refund approved, or an order changed. Be warm, clear and concise. Never request passwords or payment-card numbers. All data is fictional."><span slot="footer">Demo only · never enter real customer data.</span></aiconnect-chat>
+<div id="sdk-error" hidden>AI Connect did not load. Check your connection, then reload. The support data remains available.</div>
+<div class="trace"><h3>Tool activity</h3><p class="muted">Tool names and outcomes appear here when the model uses the demo data. No conversation text is logged.</p><ol id="activity"><li class="empty">No tool calls yet.</li></ol></div></section>
+</div>
+<aside class="note"><strong>Privacy by design</strong><p>Only synthetic records are exposed. Free answers are disabled for this support workspace. AI providers receive the conversation and tool results when connected. The assistant cannot modify orders or submit tickets.</p></aside>
+</main><footer>Independent demonstration by Rupender Birdi · Built with TensorPass AI Connect · <a href="https://tensorpass.app/docs">Documentation</a></footer>
+<script type="module" src="app.mjs"></script></body></html>
